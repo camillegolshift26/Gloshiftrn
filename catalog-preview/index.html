@@ -78,8 +78,8 @@ td.ref{color:var(--mut);white-space:nowrap}
 <header><div>
 <div class="brand">GloShift</div>
 <h1>Device catalog: one order everywhere</h1>
-<p>Every device question in GloShift should follow the same path. Pick the manufacturer or distributor, then the device. The modality fills in from the catalog, so onboarding, GLO-e and the template builder always agree.</p>
-<div class="path"><span>Manufacturer / distributor</span><b>&gt;</b><span>Device name</span><b>&gt;</b><span>Modality (auto-filled)</span></div>
+<p>Every device question in GloShift should follow the same path. Pick the manufacturer or distributor, then the device. Each device carries its modality from the catalog, so nobody is asked for it and onboarding, GLO-e and the template builder always agree.</p>
+<div class="path"><span>Manufacturer / distributor</span><b>&gt;</b><span>Device name (modality comes with it)</span></div>
 </div></header>
 <nav class="top"><div class="scroll"><a href="#mockups">Mockups</a><a href="#note">Note to Soban</a><a href="#catalog">Catalog</a><a href="#unmapped">Devices to map</a></div></nav>
 <main>
@@ -91,7 +91,7 @@ td.ref{color:var(--mut);white-space:nowrap}
   <h3>Which devices does your practice use?</h3>
   <label for="o-m">1. Manufacturer or distributor</label><select id="o-m"></select>
   <label for="o-d">2. Device</label><select id="o-d"></select>
-  <div><label>3. Modality</label><div id="o-mod"></div></div>
+  <div class="via">Comes with this device: <span id="o-mod"></span></div>
   <div class="via" id="o-via"></div>
   <div class="out" id="o-list"></div>
  </div></div>
@@ -104,7 +104,7 @@ td.ref{color:var(--mut);white-space:nowrap}
  <div class="mock"><div class="chrome"><span class="wm">GloShift</span><span class="where">Documents · Template builder</span></div><div class="split"><div class="side"><span>At a glance</span><span>Staff</span><span class="on">Documents</span><span>OSHA</span><span>Calendar</span></div><div class="body">
   <label for="t-m">Manufacturer or distributor</label><select id="t-m"></select>
   <label for="t-d">Device</label><select id="t-d"></select>
-  <label>Modality <span class="locked">From catalog</span></label><div id="t-mod"></div>
+  <label>Modality <span class="locked">Comes with the device</span></label><div id="t-mod"></div>
   <div class="doc" id="t-doc"></div>
  </div></div></div>
 </div>
@@ -114,17 +114,18 @@ td.ref{color:var(--mut);white-space:nowrap}
 <h2>Note to Soban</h2>
 <div class="note">
 <p>Hi Soban,</p>
-<p>The original device questions may need to change so they follow a different order. Proposed order:</p>
+<p>The original device questions may need to change so they follow a different order. Every place a practice picks a device should use the same format: Practice setup (the brands step), SP setup and the SP builder device step, and the Laser Safety Program device list (#603).</p>
 <ol>
 <li><b>Manufacturer or distributor</b> (searchable list, with "Other, not listed").</li>
 <li><b>Device name</b>, filtered to that manufacturer.</li>
-<li><b>Modality</b>, filled in from the catalog. The practice can see it but not edit it. Multi-platform devices carry more than one modality.</li>
+<li><b>Modality comes with the device.</b> It is stored on the catalog row and never asked. Multi-platform devices carry more than one modality.</li>
 </ol>
+<p><b>GLO-e reads modality from the catalog, never from the device name.</b> Names can mislead. Example: NOUVADerm is a thulium 1927 nm laser, not CO2 or erbium. If a device is not in the catalog, GLO-e asks the practice or sends it to review instead of guessing.</p>
 <p><b>Why:</b> device protocols are written one per device and grouped by manufacturer. Asking by modality first lets a practice tag a device with the wrong modality, and then the wrong protocol gets attached.</p>
 <p><b>What needs to match:</b> onboarding, GLO-e and the template builder should all read the same catalog table and use this same order. If a practice picks "Other," it goes to a review queue rather than creating a new catalog entry.</p>
 <p><b>Add Aesthetic Management Partners (AMP)</b> as a manufacturer/distributor. Some AMP devices are made by another company, so each device needs a "made by" field next to "sold by" (for example, ATTIVA made by Tema Medicina, distributed by AMP).</p>
 <div class="flag"><b>To confirm before launch:</b><br>
-1. AMP lineup. ATTIVA and NOUVADerm are confirmed by AMP press releases (NOUVADerm's exact laser type still needs confirming). A 2025 release named Aurea Biotech as exclusive U.S. distributor of ATTIVA, so confirm AMP's role. NeoGen plasma comes from an older AMP distribution announcement. Scarlet SRF and Agnes RF are not confirmed as AMP devices.<br>
+1. AMP lineup. ATTIVA and NOUVADerm are confirmed by AMP press releases (NOUVADerm is a thulium 1927 nm laser). A 2025 release named Aurea Biotech as exclusive U.S. distributor of ATTIVA, so confirm AMP's role. NeoGen plasma comes from an older AMP distribution announcement. Scarlet SRF (Viol) and Agnes RF (Agnes Medical) are not confirmed as AMP devices.<br>
 2. Cynosure and Lutronic merged into Cynosure Lutronic. Decide whether to list them as one manufacturer or keep both names searchable.<br>
 3. The source list repeats brand names ("Venus Venus Versa," "Alma Alma Hybrid"). The catalog below drops the repeat.<br>
 4. Some clinical protocols name devices that are not in the manufacturer list (CoolSculpting, HydraFacial, SkinPen, Endolift and others). See "Devices to map."</div>
@@ -147,16 +148,16 @@ td.ref{color:var(--mut);white-space:nowrap}
 </main>
 <script>
 {
-const MOD={lhr:'Laser hair removal',ipl:'IPL / BBL',pico:'Picosecond / Q-switched laser',abl:'Ablative resurfacing (CO2 / erbium)',naf:'Non-ablative fractional laser',hyb:'Hybrid fractional laser',vasc:'Vascular / pigment laser',acne:'Acne laser',rfmn:'RF microneedling',rf:'RF skin tightening',srf:'Subdermal RF',us:'Ultrasound tightening',ir:'Infrared tightening',body:'Body contouring',ems:'Muscle stimulation',pel:'Pelvic floor',pla:'Plasma',hyd:'Hydradermabrasion',led:'LED light therapy',hair:'Hair loss / restoration',multi:'Multi-platform'};
+const MOD={lhr:'Laser hair removal',ipl:'IPL / BBL',pico:'Picosecond / Q-switched laser',abl:'Ablative resurfacing (CO2 / erbium)',naf:'Non-ablative fractional laser',thul:'Thulium 1927 nm laser (non-ablative)',hyb:'Hybrid fractional laser',vasc:'Vascular / pigment laser',acne:'Acne laser',rfmn:'RF microneedling',rf:'RF skin tightening',srf:'Subdermal RF',us:'Ultrasound tightening',ir:'Infrared tightening',body:'Body contouring',ems:'Muscle stimulation',pel:'Pelvic floor',pla:'Plasma',hyd:'Hydradermabrasion',led:'LED light therapy',hair:'Hair loss / restoration',multi:'Multi-platform'};
 // [manufacturer, note, [[device, ref, [mods], madeBy, confirm]]]
 const CAT=[
 ['Aesthetic Management Partners (AMP)','Distributor',[
- ['NOUVADerm','',['abl'],'Wontech (partner)',1],
+ ['NOUVADerm','',['thul'],'Wontech (partner)',0],
  ['ATTIVA','',['srf'],'Tema Medicina',1],
  ['NeoGen Nitrogen Plasma','',['pla'],'',1],
  ['Fractional Plasmage','',['pla'],'',1],
- ['Scarlet SRF','',['rfmn'],'',1],
- ['Agnes RF','',['rfmn'],'',1]]],
+ ['Scarlet SRF','',['rfmn'],'Viol',1],
+ ['Agnes RF','',['rfmn'],'Agnes Medical',1]]],
 ['Alma Lasers','',[
  ['Soprano Titanium and Soprano ICE','PRO-125',['lhr']],['Harmony XL PRO','PRO-182',['multi','ipl','pico']],['Alma Hybrid','PRO-183',['hyb']],['Pixel CO2','PRO-184',['abl']],['Alma-Q','PRO-185',['pico']],['Accent Prime','PRO-186',['rf','us']],['PrimeX','PRO-187',['body']],['DermaClear','PRO-188',['hyd']]]],
 ['BTL Aesthetics','',[
@@ -174,9 +175,9 @@ const CAT=[
 ['Lutronic','Now Cynosure Lutronic',[['Genius','PRO-133',['rfmn']]]],
 ['Merz Aesthetics','',[['Ultherapy','PRO-132',['us']]]],
 ['Rohrer Aesthetics','',[
- ['PicoLazer','PRO-134',['pico']],['PiX:E','PRO-135',['rfmn','abl']],['Spectrum','PRO-136',['multi','ipl','lhr']],['Phoenix CO2','PRO-137',['abl']],['PiXel8-RF','PRO-138',['rfmn']],['ReLumina','PRO-139',['ipl','lhr']],['ReVive 1927 nm','PRO-140',['naf']],['BodyTone','PRO-141',['ems']],['UltraLight','PRO-142',['led']]]],
+ ['PicoLazer','PRO-134',['pico']],['PiX:E','PRO-135',['rfmn','abl']],['Spectrum','PRO-136',['multi','ipl','lhr']],['Phoenix CO2','PRO-137',['abl']],['PiXel8-RF','PRO-138',['rfmn']],['ReLumina','PRO-139',['ipl','lhr']],['ReVive 1927 nm','PRO-140',['thul']],['BodyTone','PRO-141',['ems']],['UltraLight','PRO-142',['led']]]],
 ['Sciton','',[
- ['HALO and HALO TRIBRID','PRO-101',['hyb']],['Erbium (ZoomScan, ProFractional, MicroLaserPeel, NanoLaserPeel)','PRO-102',['abl']],['Super MOXI 1927 nm','PRO-143',['naf']],['ClearV','PRO-144',['vasc']],['ClearSilk','PRO-145',['naf']],['OMNI','PRO-146',['lhr']],['SkinTyte','PRO-147',['ir']]]],
+ ['HALO and HALO TRIBRID','PRO-101',['hyb']],['Erbium (ZoomScan, ProFractional, MicroLaserPeel, NanoLaserPeel)','PRO-102',['abl']],['Super MOXI 1927 nm','PRO-143',['thul']],['ClearV','PRO-144',['vasc']],['ClearSilk','PRO-145',['naf']],['OMNI','PRO-146',['lhr']],['SkinTyte','PRO-147',['ir']]]],
 ['Solta Medical','',[['Fraxel Dual','PRO-126',['naf']],['Thermage FLX','PRO-127',['rf']],['Clear + Brilliant','PRO-128',['naf']]]],
 ['Venus Concept','',[
  ['Venus Versa and Versa Pro','PRO-192',['multi','ipl','rf']],['Venus Viva MD','PRO-193',['rfmn']],['Venus Legacy','PRO-194',['rf','body']],['Venus Bliss and Bliss MAX','PRO-195',['body']],['Venus Nova','PRO-196',['body']],['Venus Velocity','PRO-197',['lhr']],['Venus Epileve','PRO-198',['lhr']],['Venus Glow','PRO-199',['hyd']],['Doublo x Venus','PRO-200',['rfmn','pla']]]]
@@ -196,12 +197,12 @@ function render(){
  for(const p of['o','t']){$(p+'-m').value=S.m;$(p+'-d').innerHTML=dOpts();$(p+'-d').value=S.d;$(p+'-mod').innerHTML=tags(d[2])}
  const made=d[3]?`Made by ${esc(d[3])} · `:'';
  $('o-via').innerHTML=c[1]==='Distributor'?`${made}Distributed by ${esc(c[0])}`:(c[1]?esc(c[1]):'');
- $('o-list').innerHTML=`<b style="color:var(--ink)">Your devices</b>${S.picked.length?S.picked.map(([m,i])=>'<div class="row"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg></span><div><div style="color:var(--ink);font-weight:600">'+esc(CAT[m][2][i][0])+'</div><div class="via">'+esc(CAT[m][0])+'</div></div><span class="ok">Added</span></div>').join(''):'<span class="via">Nothing yet</span>'}<br><button class="btn" id="o-add" style="margin-top:10px">Add this device</button>`;
+ $('o-list').innerHTML=`<b style="color:var(--ink);display:block">Your devices</b>${S.picked.length?S.picked.map(([m,i])=>'<div class="row"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg></span><div><div style="color:var(--ink);font-weight:600">'+esc(CAT[m][2][i][0])+'</div><div class="via">'+esc(CAT[m][0])+'</div></div><span class="ok">Added</span></div>').join(''):'<span class="via">Nothing yet</span>'}<br><button class="btn" id="o-add" style="margin-top:10px">Add this device</button>`;
  $('o-add').onclick=()=>{if(!S.picked.some(p=>p[0]===S.m&&p[1]===S.d))S.picked.push([S.m,S.d]);render()};
  const q=$('g-q').value.trim().toLowerCase();
  const ms=CAT.map((c,i)=>[c,i]).filter(([c])=>!q||c[0].toLowerCase().includes(q)||c[2].some(x=>x[0].toLowerCase().includes(q)||x[2].some(k=>MOD[k].toLowerCase().includes(q))));
  $('g-m').innerHTML=ms.map(([c,i])=>`<button class="chip${i===S.m?' on':''}" data-m="${i}">${esc(c[0])}</button>`).join('')||'<span class="via">No match. Tap "Other" and we will review it.</span>';
- $('g-step2').innerHTML=`<div class="msg me">${esc(c[0])}</div><div class="msg">Which ${esc(c[0].replace(/ \(.*\)/,''))} device?</div><div class="chips">${c[2].map((x,i)=>`<button class="chip${i===S.d?' on':''}" data-d="${i}">${esc(x[0])}</button>`).join('')}</div><div class="msg me">${esc(d[0])}</div><div class="msg">Got it. ${esc(d[0])} is ${d[2].map(k=>esc(MOD[k])).join(' + ')}.${d[1]?' I will attach protocol '+esc(d[1])+'.':' No protocol yet, so I will flag it for your medical director.'}</div>`;
+ $('g-step2').innerHTML=`<div class="msg me">${esc(c[0])}</div><div class="msg">Which ${esc(c[0].replace(/ \(.*\)/,''))} device?</div><div class="chips">${c[2].map((x,i)=>`<button class="chip${i===S.d?' on':''}" data-d="${i}">${esc(x[0])}</button>`).join('')}</div><div class="msg me">${esc(d[0])}</div><div class="msg">Got it. ${esc(d[0])}: ${d[2].map(k=>esc(MOD[k])).join(' + ')}.${d[1]?' I will attach protocol '+esc(d[1])+'.':' No protocol yet, so I will flag it for your medical director.'}</div>`;
  $('t-doc').innerHTML=`<h4>${esc(d[0])} treatment protocol</h4><dl><dt>Manufacturer</dt><dd>${esc(c[0])}</dd>${d[3]?`<dt>Made by</dt><dd>${esc(d[3])}</dd>`:''}<dt>Device</dt><dd>${esc(d[0])}</dd><dt>Modality</dt><dd>${d[2].map(k=>esc(MOD[k])).join(', ')}</dd><dt>Ref</dt><dd>${d[1]?esc(d[1]):'New, not in library'}</dd><dt>Settings</dt><dd>From operator manual, approved by medical director</dd></dl>`;
 }
 const setM=i=>{S.m=+i;S.d=0;render()},setD=i=>{S.d=+i;render()};
